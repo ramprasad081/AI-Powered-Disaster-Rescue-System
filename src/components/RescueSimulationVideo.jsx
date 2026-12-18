@@ -66,7 +66,7 @@ export default function RescueSimulationVideo({ onOpenReport }) {
 
   // Auto-detect if user has placed /rescue-sim.mp4 in the public directory
   useEffect(() => {
-    fetch('/rescue-sim.mp4', { method: 'HEAD' })
+    fetch(`${import.meta.env.BASE_URL}rescue-sim.mp4`, { method: 'HEAD' })
       .then(res => {
         if (res.ok && res.headers.get('content-type')?.includes('video')) {
           setCustomVideoSrc('/rescue-sim.mp4');
@@ -564,7 +564,7 @@ export default function RescueSimulationVideo({ onOpenReport }) {
   };
 
   const copyPublicPathSnippet = () => {
-    navigator.clipboard.writeText('/rescue-sim.mp4');
+    navigator.clipboard.writeText(`${import.meta.env.BASE_URL}rescue-sim.mp4`);
     setCopiedNote(true);
     setTimeout(() => setCopiedNote(false), 2000);
   };
